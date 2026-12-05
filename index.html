@@ -78,7 +78,7 @@ function renderDashboard(){$("mMatches").textContent=played().length;$("mTeams")
 function renderTabs(){$("sportTabs").innerHTML=SPORTS.map(([s,n])=>`<button class="${sport===s?"active":""}" data-sport="${s}">${n} (${(db[s]||[]).length})</button>`).join("");document.querySelectorAll("[data-sport]").forEach(b=>b.onclick=()=>{sport=b.dataset.sport;renderTabs();renderMatches()})}
 function renderMatches(){let q=$("matchSearch").value.toLowerCase(),st=$("matchStatus").value,c=$("competitionFilter").value.toLowerCase(),list=[...(db[sport]||[]).map(m=>({...m,sport,status:"played"})),...(sport==="football"?fixtures():[])];list=list.filter(m=>(!q||`${m.equipe1} ${m.equipe2}`.toLowerCase().includes(q))&&(!c||competition(m).toLowerCase().includes(c))&&(st==="all"||(st==="played"&&m.status==="played")||(st==="future"&&m.status==="future")||(st==="expired"&&m.status==="expired")));$("matchTable").innerHTML=rows(list)}
 function compare(){let a=$("teamA").value,b=$("teamB").value;if(!a||!b||a===b){$("comparison").innerHTML='<div class="empty">Choisis deux équipes différentes.</div>';return}let x=stats(a),y=stats(b),duels=played().filter(m=>(m.equipe1===a&&m.equipe2===b)||(m.equipe1===b&&m.equipe2===a)),wa=0,wb=0,d=0;duels.forEach(m=>{let sa=Number(m.equipe1===a?m.score1:m.score2),sb=Number(m.equipe1===b?m.score1:m.score2);if(sa>sb)wa++;else if(sa<sb)wb++;else d++});$("comparison").innerHTML=`<div class="two"><div class="box"><h3>${safe(a)}</h3>${x.games?statHtml(x):'<p class="muted">Pas de résultats importés.</p>'}</div><div class="box"><h3>${safe(b)}</h3>${y.games?statHtml(y):'<p class="muted">Pas de résultats importés.</p>'}</div></div><div class="box" style="margin-top:13px"><h3>Confrontations directes : ${duels.length}</h3><div class="grid"><div class="card"><div class="label">Victoires ${safe(a)}</div><div class="metric">${wa}</div></div><div class="card"><div class="label">Nuls</div><div class="metric">${d}</div></div><div class="card"><div class="label">Victoires ${safe(b)}</div><div class="metric">${wb}</div></div><div class="card"><div class="label">Matchs</div><div class="metric">${duels.length}</div></div></div>${rows(duels.map(m=>({...m,status:"played"})))}</div>`}
-function renderStandings(){let sp=$("standSport").value||"football",q=$("standCompetition").value.toLowerCase(),ms=played().filter(m=>m.sport===sp&&(!q||competition(m).toLowerCase().includes(q)));if(!ms.length){$("standingsTable").innerHTML='<div class="empty">Aucun résultat importé pour ce filtre.</div>';return}let names=[...new Set(ms.flatMap(m=>[m.equipe1,m.equipe2]))],data=names.map(t=>({team:t,...stats(t,ms)})).sort((a,b)=>b.points-a.points||b.diff-a.diff||b.gf-a.gf||a.team.localeCompare(b.team));$("standingsTable").innerHTML='<div class="tablewrap"><table><thead><tr><th>Rang</th><th>Équipe</th><th>MJ</th><th>V</th><th>N</th><th>D</th><th>BP</th><th>BC</th><th>Diff.</th><th>Pts</th></tr></thead><tbody>'+data.map((s,i)=>`<tr><td>${i+1}</td><td><b>${safe(s.team)}</b></td><td>${s.games}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}</td><td>${s.ga}</td><td>${s.diff>0?"+":""}${s.diff}</td><td><b>${s.points}</b></td></tr>`).join("")+'</tbody></table></div><p class="muted small">Classement calculé sur ${ms.length} résultat(s) importé(s), avec le barème 3/1/0. À utiliser comme tableau statistique, pas comme classement officiel.</p>'}
+function renderStandings(){let sp=$("standSport").value||"football",q=$("standCompetition").value.toLowerCase(),ms=played().filter(m=>m.sport===sp&&(!q||competition(m).toLowerCase().includes(q)));if(!ms.length){$("standingsTable").innerHTML='<div class="empty">Aucun résultat importé pour ce filtre.</div>';return}let names=[...new Set(ms.flatMap(m=>[m.equipe1,m.equipe2]))],data=names.map(t=>({team:t,...stats(t,ms)})).sort((a,b)=>b.points-a.points||b.diff-a.diff||b.gf-a.gf||a.team.localeCompare(b.team));$("standingsTable").innerHTML='<div class="tablewrap"><table><thead><tr><th>Rang</th><th>Équipe</th><th>MJ</th><th>V</th><th>N</th><th>D</th><th>BP</th><th>BC</th><th>Diff.</th><th>Pts</th></tr></thead><tbody>'+data.map((s,i)=>`<tr><td>${i+1}</td><td><b>${safe(s.team)}</b></td><td>${s.games}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}</td><td>${s.ga}</td><td>${s.diff>0?"+":""}${s.diff}</td><td><b>${s.points}</b></td></tr>`).join("")+`</tbody></table></div><p class="muted small">Classement calculé sur ${ms.length} résultat(s) importé(s), avec le barème 3/1/0. À utiliser comme tableau statistique, pas comme classement officiel.</p>`}
 function updateStatus(message,ok=true){$("dataStatus").innerHTML=`<span>État</span><b style="color:${ok?"var(--green)":"var(--gold)"}">${safe(message)}</b>`;$("sportCounts").innerHTML=SPORTS.map(([s,n])=>`<span class="teamtag">${n} : ${(db[s]||[]).length} match(s)</span>`).join("")}
 function refresh(){renderDashboard();renderTabs();renderMatches();renderTeams();$("standSport").innerHTML=SPORTS.map(([s,n])=>`<option value="${s}">${n}</option>`).join("");renderStandings()}
 function save(){try{localStorage.setItem("kimBotIA_v9_data",JSON.stringify(db))}catch(e){updateStatus("Stockage local indisponible : "+e.message,false)}}
@@ -90,5 +90,199 @@ $("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:
 $("clearBtn").onclick=()=>{if(confirm("Effacer les données sauvegardées dans ce navigateur ?")){localStorage.removeItem("kimBotIA_v9_data");db={football:[],basketball:[],tennis:[],volleyball:[],hockey:[],baseball:[],a_venir:[]};refresh();updateStatus("Sauvegarde locale effacée",true)}};
 $("matchSearch").oninput=renderMatches;$("matchStatus").onchange=renderMatches;$("competitionFilter").oninput=renderMatches;$("teamSearch").oninput=()=>{let q=$("teamSearch").value.toLowerCase();document.querySelectorAll("[data-team]").forEach(b=>b.classList.toggle("hidden",!b.textContent.toLowerCase().includes(q)))};$("teamSelect").onchange=()=>{$("teamProfile").innerHTML=profile($("teamSelect").value)};$("compareBtn").onclick=compare;$("standSport").onchange=renderStandings;$("standCompetition").oninput=renderStandings;
 refresh();loadLocalFile();
+</script>
+<script>
+/* KIM BOT IA 9.0 - Module "sources de données" (sans clé API) */
+(function () {
+  const CLE_INFO = "kimBotIA_v9_source";
+  const accepterOriginal = accept;
+  let erreur = "";
+
+  const dateValide = d => {
+    if (typeof d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+    const x = new Date(d + "T00:00:00Z");
+    return !isNaN(x) && x.toISOString().slice(0, 10) === d;
+  };
+  const nomValide = n => typeof n === "string" && n.trim() !== "";
+  const scoreValide = s => (typeof s === "number" || (typeof s === "string" && s.trim() !== "")) && Number.isFinite(Number(s)) && Number(s) >= 0;
+
+  // Refuse tout le fichier à la première erreur : les anciennes données restent en place.
+  function verifier(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw Error("Le JSON doit contenir un objet.");
+    const sports = SPORTS.map(([s]) => s);
+    let total = 0;
+    [...sports, "a_venir"].forEach(cle => {
+      if (data[cle] === undefined) return;
+      if (!Array.isArray(data[cle])) throw Error(`"${cle}" doit être une liste.`);
+      data[cle].forEach((m, i) => {
+        const ou = `${cle}, match ${i + 1}`;
+        if (!m || !nomValide(m.equipe1) || !nomValide(m.equipe2)) throw Error(`${ou} : nom d'équipe manquant.`);
+        if (m.date && !dateValide(m.date)) throw Error(`${ou} : date attendue au format AAAA-MM-JJ.`);
+        if (cle !== "a_venir" && (!scoreValide(m.score1) || !scoreValide(m.score2))) throw Error(`${ou} : score manquant ou incorrect.`);
+        if (cle === "a_venir" && m.sport && !sports.includes(m.sport)) throw Error(`${ou} : sport inconnu.`);
+        total++;
+      });
+    });
+    if (!total) throw Error("Aucun match trouvé dans ce fichier.");
+  }
+
+  function lireInfo() {
+    try { return JSON.parse(localStorage.getItem(CLE_INFO)); } catch (e) { return null; }
+  }
+
+  function afficher() {
+    const info = lireInfo();
+    let texte = "Source des données : non renseignée.";
+    if (info) {
+      texte = `Source : ${info.source} · Importé le ${new Date(info.importe).toLocaleString("fr-FR")}`;
+      texte += info.maj ? ` · Données datées du ${info.maj}` : " · Date des données non précisée";
+    }
+    if (erreur) texte += ` · Dernier fichier refusé : ${erreur}`;
+    document.querySelectorAll(".kim-source").forEach(e => e.textContent = texte);
+  }
+
+  // Toute nouvelle donnée (fichier, donnees.json, future API) passe par ici.
+  accept = function (data, label) {
+    try { verifier(data); }
+    catch (e) { erreur = `${label} (${e.message})`; afficher(); throw e; }
+    accepterOriginal(data, label);
+    erreur = "";
+    const meta = data.meta || {};
+    try {
+      localStorage.setItem(CLE_INFO, JSON.stringify({
+        source: String(meta.source || label),
+        maj: dateValide(meta.mis_a_jour) ? meta.mis_a_jour : "",
+        importe: new Date().toISOString()
+      }));
+    } catch (e) { /* stockage indisponible */ }
+    afficher();
+  };
+
+  // Prêt pour plus tard : charger un JSON externe au même format.
+  window.kimChargerSource = async function (url) {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw Error("HTTP " + r.status);
+    accept(await r.json(), url);
+  };
+
+  ["dashboard", "data"].forEach(id => {
+    const bloc = document.createElement("p");
+    bloc.className = "kim-source muted small";
+    document.getElementById(id).prepend(bloc);
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    try {
+      if (!localStorage.getItem("kimBotIA_v9_data")) localStorage.removeItem(CLE_INFO);
+    } catch (e) { /* stockage indisponible */ }
+    afficher();
+  });
+
+  afficher();
+})();
+</script>
+<script>
+/* KIM BOT IA 9.0 - Estimation du vainqueur (football), modèle de Poisson simple */
+(function () {
+  const MIN = 3;      // matchs minimum par équipe
+  const LISSAGE = 3;  // matchs "moyens" ajoutés pour éviter les extrêmes
+
+  const poisson = (k, l) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; };
+
+  function estimer(a, b) {
+    const matchs = played().filter(m => m.sport === "football");
+    const x = stats(a, matchs), y = stats(b, matchs);
+    if (x.games < MIN || y.games < MIN) return { insuffisant: true, na: x.games, nb: y.games };
+    const moyenne = matchs.reduce((t, m) => t + Number(m.score1) + Number(m.score2), 0) / (2 * matchs.length);
+    const lisse = (buts, n) => (buts + LISSAGE * moyenne) / (n + LISSAGE);
+    const la = (lisse(x.gf, x.games) + lisse(y.ga, y.games)) / 2;
+    const lb = (lisse(y.gf, y.games) + lisse(x.ga, x.games)) / 2;
+    let va = 0, nul = 0, vb = 0;
+    for (let i = 0; i <= 15; i++) for (let j = 0; j <= 15; j++) {
+      const p = poisson(i, la) * poisson(j, lb);
+      if (i > j) va += p; else if (i === j) nul += p; else vb += p;
+    }
+    const t = va + nul + vb;
+    return { va: va / t, nul: nul / t, vb: vb / t, la, lb, na: x.games, nb: y.games };
+  }
+
+  window.kimEstimer = estimer;
+
+  document.getElementById("compareBtn").addEventListener("click", () => {
+    const a = $("teamA").value, b = $("teamB").value;
+    if (!a || !b || a === b) return;
+    const r = estimer(a, b), pc = v => Math.round(v * 100) + " %";
+    const ligne = (k, v) => `<div class="statrow"><span>${k}</span><b>${v}</b></div>`;
+    let html;
+    if (r.insuffisant) {
+      html = `<div class="notice">Pas assez de résultats de football pour estimer (minimum ${MIN} par équipe). ${safe(a)} : ${r.na}, ${safe(b)} : ${r.nb}.</div>`;
+    } else {
+      const ecart = r.va - r.vb;
+      const verdict = Math.abs(ecart) < 0.1 ? "Match serré, aucun favori net" : "Favori : " + safe(ecart > 0 ? a : b);
+      html = `<h3>${verdict}</h3>`
+        + ligne("Victoire " + safe(a), pc(r.va)) + ligne("Match nul", pc(r.nul)) + ligne("Victoire " + safe(b), pc(r.vb))
+        + ligne("Buts attendus", `${r.la.toFixed(1)} - ${r.lb.toFixed(1)}`)
+        + `<p class="muted small">Basé sur ${r.na} et ${r.nb} match(s) importé(s). Terrain neutre ; blessures, forme récente et force des adversaires non prises en compte. Estimation non garantie : ne mise pas d'argent sur cette seule base.</p>`;
+    }
+    $("comparison").insertAdjacentHTML("afterbegin", `<div class="box" style="margin-bottom:13px">${html}</div>`);
+  });
+})();
+</script>
+<script>
+/* Carnet de test : estimations et cotes notées avant le match, comparées au résultat réel. Aucun argent. */
+(function () {
+  const CLE = "kimBotIA_v9_carnet";
+  const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { return []; } };
+  const ecrire = l => { try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) { alert("Sauvegarde impossible dans ce navigateur."); } };
+
+  const nav = document.querySelector("nav"), bouton = document.createElement("button");
+  bouton.dataset.page = "carnet"; bouton.textContent = "Carnet de test"; nav.appendChild(bouton);
+  const page = document.createElement("section");
+  page.id = "carnet"; page.className = "hidden";
+  page.innerHTML = `<div class="sectionhead"><h2>Carnet de test (sans argent)</h2></div>
+  <div class="box"><p class="muted">Note le match AVANT qu'il commence. Équipe A et B se choisissent ici, puis recopie les trois cotes.</p>
+  <div class="controls"><select id="cA"></select><select id="cB"></select>
+  <input id="c1" type="number" step="0.01" placeholder="Cote victoire A"><input id="cN" type="number" step="0.01" placeholder="Cote nul"><input id="c2" type="number" step="0.01" placeholder="Cote victoire B">
+  <button class="primary" id="cAjout">Noter</button></div><p id="cMsg" class="muted small"></p></div>
+  <div class="box" style="margin-top:13px" id="cBilan"></div><div id="cListe" style="margin-top:13px"></div>`;
+  document.querySelector("main").insertBefore(page, document.querySelector("footer"));
+
+  bouton.onclick = () => {
+    ["cA", "cB"].forEach((id, i) => { const v = $(id).value; $(id).innerHTML = $(i ? "teamB" : "teamA").innerHTML; $(id).value = v; });
+    showPage("carnet"); afficher();
+  };
+
+  const NOMS = ["Victoire A", "Nul", "Victoire B"];
+  const meilleur = p => p.indexOf(Math.max(...p));
+  const brier = (p, r) => p.reduce((t, v, i) => t + (v - (i === r ? 1 : 0)) ** 2, 0);
+
+  function afficher() {
+    const l = lire(), finis = l.filter(e => e.resultat !== null), n = finis.length;
+    const bons = cle => finis.filter(e => meilleur(e[cle]) === e.resultat).length;
+    const erreur = cle => (finis.reduce((t, e) => t + brier(e[cle], e.resultat), 0) / n).toFixed(3);
+    const ligne = (k, v) => `<div class="statrow"><span>${k}</span><b>${v}</b></div>`;
+    $("cBilan").innerHTML = !n ? '<p class="muted">Aucun match terminé pour le moment.</p>' :
+      ligne("Matchs terminés", n) + ligne("Bons pronostics du modèle", `${bons("modele")} / ${n}`) + ligne("Bons pronostics des cotes", `${bons("cotes")} / ${n}`)
+      + ligne("Erreur du modèle (plus bas = mieux)", erreur("modele")) + ligne("Erreur des cotes", erreur("cotes"))
+      + `<p class="muted small">${n < 50 ? "Moins de 50 matchs : aucune conclusion possible." : "Un bon bilan passé ne garantit aucun gain futur."}</p>`;
+    $("cListe").innerHTML = l.map((e, i) => `<div class="box" style="margin-bottom:8px"><b>${safe(e.a)} — ${safe(e.b)}</b> <span class="muted small">noté le ${safe(e.date)}</span>
+      <p class="small">Modèle : ${e.modele.map(v => Math.round(v * 100) + " %").join(" / ")} · Cotes : ${e.cotes.map(v => Math.round(v * 100) + " %").join(" / ")} (A / nul / B)</p>
+      <div class="controls"><select data-res="${i}"><option value="">Résultat à saisir</option>${NOMS.map((t, k) => `<option value="${k}" ${e.resultat === k ? "selected" : ""}>${t}</option>`).join("")}</select><button data-sup="${i}">Supprimer</button></div></div>`).join("");
+    document.querySelectorAll("[data-res]").forEach(s => s.onchange = () => { const x = lire(); x[s.dataset.res].resultat = s.value === "" ? null : Number(s.value); ecrire(x); afficher(); });
+    document.querySelectorAll("[data-sup]").forEach(s => s.onclick = () => { const x = lire(); x.splice(s.dataset.sup, 1); ecrire(x); afficher(); });
+  }
+
+  $("cAjout").onclick = () => {
+    const a = $("cA").value, b = $("cB").value, cotes = ["c1", "cN", "c2"].map(id => Number($(id).value));
+    if (!a || !b || a === b) return $("cMsg").textContent = "Choisis deux équipes différentes.";
+    if (cotes.some(c => !(c > 1))) return $("cMsg").textContent = "Saisis les trois cotes (supérieures à 1).";
+    const r = window.kimEstimer(a, b);
+    if (r.insuffisant) return $("cMsg").textContent = "Pas assez de résultats pour ces équipes.";
+    const inv = cotes.map(c => 1 / c), s = inv[0] + inv[1] + inv[2]; // marge retirée
+    const l = lire();
+    l.unshift({ a, b, date: new Date().toLocaleDateString("fr-FR"), modele: [r.va, r.nul, r.vb], cotes: inv.map(v => v / s), resultat: null });
+    ecrire(l); $("cMsg").textContent = "Match noté."; ["c1", "cN", "c2"].forEach(id => $(id).value = ""); afficher();
+  };
+})();
 </script>
 </body></html>
