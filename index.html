@@ -27,7 +27,7 @@ input,select{background:#0c111a;color:var(--text);border:1px solid var(--line);p
 <div class="grid">
 <div class="card"><div class="label">Sports disponibles</div><div class="metric">6</div></div><div class="card"><div class="label">Matchs enregistrés</div><div class="metric" id="mMatches">0</div></div><div class="card"><div class="label">Équipes / joueurs</div><div class="metric" id="mTeams">0</div></div><div class="card"><div class="label">Rencontres futures</div><div class="metric" id="mUpcoming">0</div></div>
 </div>
-<div class="notice">MODE SANS CLÉ API : cette version ne récupère pas automatiquement les résultats sur Internet. Elle fonctionne avec ton fichier JSON, l'import manuel et les données enregistrées dans ce navigateur. Aucun résultat n'est inventé.</div>
+<div class="notice">Résultats de football fournis par football-data.org, actualisés environ une fois par jour (pas de direct). Les estimations ne sont pas garanties : parier comporte un risque de perte.</div>
 <div class="sectionhead"><h2>Derniers résultats importés</h2><button onclick="showPage('matches')">Voir les matchs →</button></div><div id="recent"></div>
 </section>
 <section id="matches" class="hidden">
@@ -51,7 +51,7 @@ input,select{background:#0c111a;color:var(--text);border:1px solid var(--line);p
 <div id="dataStatus" class="statrow" style="margin-top:15px"></div>
 <h3 style="margin-top:22px">Sports pris en charge</h3><div class="teamlist" id="sportCounts"></div>
 <h3 style="margin-top:22px">Structure attendue</h3><p class="muted small">Un résultat contient equipe1, equipe2, score1, score2, date et éventuellement competition. Un match à venir contient equipe1, equipe2, date et éventuellement sport et competition. Les sports acceptés : football, basketball, tennis, volleyball, hockey, baseball.</p>
-<div class="notice">Sans clé API, l'application ne peut pas obtenir les scores en direct. Tu peux importer de nouveaux résultats lorsque tu disposes d'un fichier de données fiable.</div>
+<div class="notice">Les données sont actualisées environ une fois par jour. Il n'y a pas de scores en direct.</div>
 <button class="danger" id="clearBtn" style="margin-top:14px">Effacer les données sauvegardées dans ce navigateur</button>
 </div></section>
 <footer>KIM BOT IA · VERSION 9.0 · Informations et statistiques descriptives</footer>
