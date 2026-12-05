@@ -2,183 +2,102 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b10">
-<title>KIM BOT IA — Sports Analytics 7.1</title>
+<title>KIM BOT IA — Sports Analytics 8.0</title>
 <style>
-:root{--bg:#090b10;--panel:#121722;--panel2:#171f2c;--line:#273244;--text:#f3f5f8;--muted:#9aa7b8;--red:#ef3340;--green:#31c48d;--gold:#f2c14e}
+:root{--bg:#090b10;--panel:#121722;--panel2:#182130;--line:#2a374b;--text:#f3f5f8;--muted:#9aa7b8;--red:#ef3340;--green:#31c48d;--gold:#f2c14e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#29121a 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#090b10eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-weight:950;letter-spacing:1px;font-size:21px}.brand span{color:var(--red)}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px}
-nav{max-width:1200px;margin:auto;padding:0 20px 12px;display:flex;gap:8px;overflow:auto}
-nav button,.sportbtn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}
-nav button.active,.sportbtn.active{background:var(--red);border-color:var(--red);color:white}
-main{max-width:1200px;margin:26px auto;padding:0 20px 60px}
-.hero{padding:26px;border:1px solid #51232b;border-radius:18px;background:linear-gradient(120deg,#251117,#121722 65%);margin-bottom:20px}
-.eyebrow{color:#ff6872;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.5px}
-h1{font-size:clamp(25px,4vw,38px);margin:8px 0}.sub{color:var(--muted);max-width:760px;line-height:1.55}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}
-.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}
-.metric{font-size:28px;font-weight:900;margin-top:7px}.label{font-size:12px;color:var(--muted)}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:25px 0 12px}
-h2{font-size:19px;margin:0}h3{font-size:15px;margin:0 0 12px}
-.controls{display:flex;gap:9px;flex-wrap:wrap}
-input,select{background:#0c111a;color:var(--text);border:1px solid var(--line);padding:11px 12px;border-radius:9px;outline:none;min-width:150px}
-input:focus,select:focus{border-color:var(--red)}
-.sports{display:flex;gap:8px;overflow:auto;padding:3px 0 10px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;background:#0e141e}tr:last-child td{border-bottom:0}
-.score{font-weight:900;font-size:15px}.pill{font-size:10px;padding:4px 7px;border-radius:20px;background:#202b3a;color:#c5d0df}.muted{color:var(--muted)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.teamlist{display:flex;flex-wrap:wrap;gap:8px}.teamtag{padding:7px 10px;background:#202a38;border:1px solid var(--line);border-radius:8px;font-size:12px;color:white;cursor:pointer}
-.statrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}.statrow:last-child{border:0}
-.notice{border:1px solid #665022;background:#211b10;color:#f6d98e;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5}
-.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
-footer{text-align:center;color:#748195;font-size:11px;margin-top:35px}
-.hidden{display:none!important}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.top{padding:13px 15px}main{padding:0 14px 45px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:23px}.hero{padding:19px}}
+header{position:sticky;top:0;z-index:5;background:#090b10ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{max-width:1250px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:950;letter-spacing:1px;font-size:22px}.brand span{color:var(--red)}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px}
+nav{max-width:1250px;margin:auto;padding:0 20px 12px;display:flex;gap:8px;overflow:auto}button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}button:hover,.btn:hover{border-color:var(--red);color:white}nav button.active,.active{background:var(--red);border-color:var(--red);color:white}
+main{max-width:1250px;margin:24px auto;padding:0 20px 60px}.hero{padding:27px;border:1px solid #51232b;border-radius:18px;background:linear-gradient(120deg,#251117,#121722 65%);margin-bottom:18px}.eyebrow{color:#ff6872;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.5px}h1{font-size:clamp(25px,4vw,38px);margin:8px 0}.sub,.muted{color:var(--muted);line-height:1.5}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.metric{font-size:28px;font-weight:900;margin-top:7px}.label{font-size:12px;color:var(--muted)}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:23px 0 12px}h2{font-size:19px;margin:0}h3{font-size:15px;margin:0 0 12px}.controls{display:flex;gap:9px;flex-wrap:wrap}
+input,select{background:#0c111a;color:var(--text);border:1px solid var(--line);padding:10px 12px;border-radius:9px;outline:none;min-width:145px}input:focus,select:focus{border-color:var(--red)}.sports,.teamlist{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 10px}.teamtag{padding:7px 10px;background:#202a38;border:1px solid var(--line);border-radius:8px;font-size:12px;color:white;cursor:pointer}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;background:#0e141e}tr:last-child td{border:0}.score{font-weight:900;font-size:15px}.pill{font-size:10px;padding:4px 7px;border-radius:20px;background:#202b3a;color:#c5d0df}.statrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}.statrow:last-child{border:0}.notice{border:1px solid #665022;background:#211b10;color:#f6d98e;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5}.success{border-color:#1d644d;background:#10251f;color:#8ce5c3}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.hidden{display:none!important}footer{text-align:center;color:#748195;font-size:11px;margin-top:35px}.small{font-size:11px}.filebox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.filebox input{max-width:270px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.top{padding:12px 14px}main{padding:0 14px 45px}}@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:23px}.hero{padding:19px}}
 </style>
 </head>
 <body>
-<header>
- <div class="top"><div class="brand">KIM <span>BOT</span> IA</div><div class="version">SPORTS ANALYTICS · VERSION 7.1</div></div>
- <nav id="nav">
-  <button class="active" data-page="dashboard">Accueil</button>
-  <button data-page="matches">Matchs & résultats</button>
-  <button data-page="teams">Équipes</button>
-  <button data-page="compare">Comparaison</button>
-  <button data-page="about">Données</button>
- </nav>
-</header>
+<header><div class="top"><div class="brand">KIM <span>BOT</span> IA</div><div class="version">SPORTS ANALYTICS · VERSION 8.0</div></div>
+<nav id="nav">
+<button class="active" data-page="dashboard">Accueil</button><button data-page="matches">Matchs & résultats</button><button data-page="teams">Équipes</button><button data-page="compare">Comparaison</button><button data-page="standings">Classements</button><button data-page="data">Données</button>
+</nav></header>
 <main>
 <section id="dashboard">
- <div class="hero"><div class="eyebrow">Centre d'analyse sportive</div><h1>Comprendre les performances.<br>Suivre chaque compétition.</h1><p class="sub">Consulte les résultats, les tendances et les statistiques disponibles. Les analyses décrivent les données historiques : elles ne garantissent jamais le résultat d'un match.</p></div>
- <div class="grid">
-  <div class="card"><div class="label">Sports disponibles</div><div class="metric" id="mSports">6</div></div>
-  <div class="card"><div class="label">Matchs enregistrés</div><div class="metric" id="mMatches">0</div></div>
-  <div class="card"><div class="label">Équipes recensées</div><div class="metric" id="mTeams">0</div></div>
-  <div class="card"><div class="label">Matchs à venir</div><div class="metric" id="mUpcoming">0</div></div>
- </div>
- <div class="notice">Attention : les statistiques dépendent des données importées. Une équipe absente du fichier ne peut pas être analysée. Les pourcentages affichés sont descriptifs et ne sont pas des probabilités de victoire.</div>
- <div class="sectionhead"><h2>Derniers résultats importés</h2><button class="sportbtn" onclick="showPage('matches')">Voir tous les matchs →</button></div>
- <div id="recent"></div>
+<div class="hero"><div class="eyebrow">Centre d'analyse sportive</div><h1>Une vue complète des performances.<br>Six sports, un seul tableau de bord.</h1><p class="sub">Consulte les résultats importés, les tendances historiques, les fiches d'équipes et les classements calculés à partir des rencontres disponibles.</p></div>
+<div class="grid">
+<div class="card"><div class="label">Sports disponibles</div><div class="metric" id="mSports">6</div></div><div class="card"><div class="label">Matchs enregistrés</div><div class="metric" id="mMatches">0</div></div><div class="card"><div class="label">Équipes / joueurs recensés</div><div class="metric" id="mTeams">0</div></div><div class="card"><div class="label">Rencontres futures</div><div class="metric" id="mUpcoming">0</div></div>
+</div>
+<div class="notice">Les statistiques et classements sont calculés uniquement avec les données importées. Un nom présent dans le répertoire n'a pas automatiquement de résultats. Les analyses sont descriptives et ne prédisent pas les résultats futurs.</div>
+<div class="sectionhead"><h2>Derniers résultats importés</h2><button onclick="showPage('matches')">Voir tous les matchs →</button></div><div id="recent"></div>
 </section>
-
 <section id="matches" class="hidden">
- <div class="sectionhead"><h2>Matchs & résultats</h2><div class="controls"><input id="matchSearch" placeholder="Rechercher une équipe…"><select id="matchStatus"><option value="all">Tous les matchs</option><option value="played">Résultats</option><option value="future">Dates futures</option></select></div></div>
- <div class="sports" id="sportTabs"></div>
- <div id="matchTable"></div>
+<div class="sectionhead"><h2>Matchs & résultats</h2><div class="controls"><input id="matchSearch" placeholder="Rechercher une équipe…"><select id="matchStatus"><option value="all">Tous</option><option value="played">Résultats</option><option value="future">À venir</option><option value="expired">Dates passées à vérifier</option></select></div></div>
+<div class="sports" id="sportTabs"></div><div class="controls" style="margin-bottom:12px"><input id="competitionFilter" placeholder="Compétition (facultatif)"></div><div id="matchTable"></div>
 </section>
-
 <section id="teams" class="hidden">
- <div class="sectionhead"><h2>Répertoire des équipes</h2><input id="teamSearch" placeholder="Rechercher une équipe…"></div>
- <p class="muted">Le répertoire combine les clubs du catalogue intégré et ceux de ton fichier donnees.json. Les statistiques ne sont affichées que lorsqu’il existe des résultats importés.</p>
- <div class="teamlist" id="teamList"></div>
- <div class="sectionhead"><h2>Fiche de performance</h2><select id="teamSelect"><option value="">Choisir une équipe</option></select></div>
- <div id="teamProfile" class="box"><div class="empty">Choisis une équipe pour afficher ses statistiques.</div></div>
+<div class="sectionhead"><h2>Répertoire des équipes et joueurs</h2><input id="teamSearch" placeholder="Rechercher…"></div><p class="muted small">Le catalogue est un répertoire de noms. Les statistiques apparaissent uniquement si des résultats de cette équipe sont présents dans tes données.</p><div class="teamlist" id="teamList"></div>
+<div class="sectionhead"><h2>Fiche de performance</h2><select id="teamSelect"><option value="">Choisir une équipe</option></select></div><div id="teamProfile" class="box"><div class="empty">Choisis un nom pour afficher sa fiche.</div></div>
 </section>
-
 <section id="compare" class="hidden">
- <div class="sectionhead"><h2>Comparer deux équipes</h2></div>
- <div class="box">
-  <div class="controls"><select id="teamA"><option value="">Équipe A</option></select><select id="teamB"><option value="">Équipe B</option></select><button class="sportbtn active" onclick="compareTeams()">Comparer</button></div>
-  <div id="comparison" style="margin-top:16px"><div class="empty">Sélectionne deux équipes.</div></div>
- </div>
+<div class="sectionhead"><h2>Comparer deux équipes</h2></div><div class="box"><div class="controls"><select id="teamA"><option value="">Équipe A</option></select><select id="teamB"><option value="">Équipe B</option></select><button class="active" id="compareBtn">Comparer</button></div><div id="comparison" style="margin-top:16px"><div class="empty">Sélectionne deux équipes.</div></div></div>
 </section>
-
-<section id="about" class="hidden">
- <div class="sectionhead"><h2>Sources et qualité des données</h2></div>
- <div class="box">
-  <h3>Fichier actuel</h3><p class="muted">KIM BOT IA charge automatiquement le fichier <b>donnees.json</b> placé à côté de index.html.</p>
-  <div id="dataStatus" class="statrow"></div>
-  <h3 style="margin-top:20px">Sports prévus</h3><div class="teamlist"><span class="teamtag">Football</span><span class="teamtag">Basketball</span><span class="teamtag">Tennis</span><span class="teamtag">Volleyball</span><span class="teamtag">Hockey</span><span class="teamtag">Baseball</span></div>
-  <h3 style="margin-top:20px">Limites actuelles</h3><p class="muted">Le catalogue intégré contient des noms de clubs de plusieurs pays. Il ne fournit pas leurs résultats. Le fichier fourni contient surtout des matchs de football. Les autres sports sont vides. Les rencontres datées du passé dans la rubrique « à venir » seront automatiquement classées comme dates échues. Pour couvrir toutes les équipes et compétitions, il faudra ensuite connecter une API sportive fiable et autorisée.</p>
-  <div class="notice">Aucune connexion à XBET ou à un service de mise n'est intégrée. Cette application sert à consulter et étudier des statistiques sportives.</div>
- </div>
+<section id="standings" class="hidden">
+<div class="sectionhead"><h2>Classements calculés</h2><div class="controls"><select id="standSport"></select><input id="standCompetition" placeholder="Filtrer compétition"></div></div><div class="notice">Le classement est calculé à partir des matchs terminés importés. Pour obtenir un classement officiel par championnat, ajoute le champ « competition » à chaque match et importe les résultats complets de la saison.</div><div id="standingsTable" style="margin-top:14px"></div>
 </section>
-<footer>KIM BOT IA · VERSION 7.1 · Analyse descriptive uniquement</footer>
+<section id="data" class="hidden">
+<div class="sectionhead"><h2>Importer et vérifier les données</h2></div><div class="box">
+<h3>Fichier donnees.json</h3><p class="muted">L'application tente d'abord de charger automatiquement <b>donnees.json</b> placé dans le même dossier que index.html. Tu peux aussi sélectionner un fichier JSON depuis ton ordinateur.</p>
+<div class="filebox"><input type="file" id="jsonFile" accept=".json,application/json"><button id="importBtn">Importer le fichier</button><button id="reloadBtn">Recharger donnees.json</button></div><div id="dataStatus" class="statrow" style="margin-top:15px"></div>
+<h3 style="margin-top:22px">Sports pris en charge</h3><div class="teamlist" id="sportCounts"></div>
+<h3 style="margin-top:22px">Format des données</h3><p class="muted small">Chaque résultat peut contenir : equipe1, equipe2, score1, score2, date, competition et season. Les champs competition et season sont facultatifs. Les matchs à venir utilisent equipe1, equipe2 et date.</p>
+<div class="notice">Aucun résultat n'est inventé et aucune connexion à un service de paris n'est intégrée. Les données d'exemple fournies restent distinctes des résultats officiels.</div>
+</div></section>
+<footer>KIM BOT IA · VERSION 8.0 · Statistiques descriptives uniquement</footer>
 </main>
 <script>
 const SPORTS=[["football","Football"],["basketball","Basketball"],["tennis","Tennis"],["volleyball","Volleyball"],["hockey","Hockey"],["baseball","Baseball"]];
-let db={football:[],a_venir:[],basketball:[],tennis:[],volleyball:[],hockey:[],baseball:[]}, currentSport="football";
-const today=new Date();today.setHours(0,0,0,0);
-const $=id=>document.getElementById(id);
-const allPlayed=()=>SPORTS.flatMap(([s])=>(db[s]||[]).map(m=>({...m,sport:s,status:"played"})));
-const allFixtures=()=> (db.a_venir||[]).map(m=>({...m,sport:"football",status:new Date(m.date+"T00:00:00")>=today?"future":"expired"}));
-const TEAM_CATALOG = [
-"Real Madrid","Barcelona","Atletico Madrid","Sevilla","Valencia","Real Sociedad","Athletic Bilbao","Villarreal","Real Betis","Getafe",
-"Manchester City","Manchester United","Liverpool","Arsenal","Chelsea","Tottenham","Newcastle United","Aston Villa","Everton","West Ham",
-"Bayern Munich","Borussia Dortmund","Bayer Leverkusen","RB Leipzig","Eintracht Frankfurt","Stuttgart","Wolfsburg","Schalke 04",
-"Paris Saint-Germain","Marseille","Lyon","Monaco","Lille","Nice","Lens","Rennes","Juventus","Inter Milan","AC Milan","Napoli","Roma","Lazio","Atalanta","Fiorentina","Bologna","Torino",
-"Ajax","PSV Eindhoven","Feyenoord","AZ Alkmaar","Benfica","Porto","Sporting CP","Braga","Celtic","Rangers",
+const TEAM_CATALOG=[
+"Real Madrid","FC Barcelone","Barcelona","Atletico Madrid","Sevilla","Valencia","Real Sociedad","Sociedad","Athletic Bilbao","Villarreal","Real Betis","Betis","Getafe","Malaga","Espanyol","Rayo Vallecano","Elche","Racing Santander","Alaves","Deportivo La Coruna","Osasuna","Celta Vigo","Levante",
+"Manchester City","Manchester United","Liverpool","Arsenal","Chelsea","Tottenham","Newcastle United","Aston Villa","Everton","West Ham","Brighton","Wolverhampton","Nottingham Forest","Leicester City","Bournemouth","Crystal Palace","Brentford","Fulham","Burnley","Sunderland",
+"Bayern Munich","Borussia Dortmund","Bayer Leverkusen","RB Leipzig","Eintracht Frankfurt","Stuttgart","Wolfsburg","Schalke 04","Mainz","Freiburg","Hoffenheim","Werder Bremen","Hamburger SV",
+"Paris Saint-Germain","Marseille","Lyon","Monaco","Lille","Nice","Lens","Rennes","Nantes","Strasbourg","Toulouse","Montpellier","Bordeaux","Saint-Etienne",
+"Juventus","Inter Milan","AC Milan","Napoli","Roma","Lazio","Atalanta","Fiorentina","Bologna","Torino","Genoa","Sampdoria","Udinese",
+"Ajax","PSV Eindhoven","Feyenoord","AZ Alkmaar","Twente","Utrecht","Benfica","Porto","Sporting CP","Braga","Celtic","Rangers",
 "Galatasaray","Fenerbahce","Besiktas","Trabzonspor","Al Ahly","Zamalek","Pyramids FC","Wydad Casablanca","Raja Casablanca","AS FAR Rabat","Espérance Tunis","Club Africain","TP Mazembe","Simba SC","Young Africans","Mamelodi Sundowns","Orlando Pirates","Kaizer Chiefs","ASEC Mimosas","Stade d'Abidjan","Africa Sports","Étoile Filante","ASFA Yennenga","RC Bobo-Dioulasso","Rahimo FC","Salitas FC",
 "Al Hilal","Al Nassr","Al Ittihad","Al Ahli","Urawa Red Diamonds","Yokohama F. Marinos","Kashima Antlers","Shanghai Port","Beijing Guoan","Guangzhou FC",
-"Inter Miami","LA Galaxy","Los Angeles FC","New York City FC","Atlanta United","Seattle Sounders","Columbus Crew","Boca Juniors","River Plate","Flamengo","Palmeiras","Santos","Corinthians","Sao Paulo","Gremio","Botafogo","Fluminense","Atletico Mineiro","Club America","Chivas Guadalajara","Tigres UANL","Monterrey","Cruz Azul","Pumas UNAM"
+"Inter Miami","LA Galaxy","Los Angeles FC","New York City FC","Atlanta United","Seattle Sounders","Columbus Crew","Boca Juniors","River Plate","Flamengo","Palmeiras","Santos","Corinthians","Sao Paulo","Gremio","Botafogo","Fluminense","Atletico Mineiro","Club America","Chivas Guadalajara","Tigres UANL","Monterrey","Cruz Azul","Pumas UNAM",
+"Los Angeles Lakers","Boston Celtics","Golden State Warriors","Chicago Bulls","Miami Heat","New York Knicks","Dallas Mavericks","Phoenix Suns","Denver Nuggets","Milwaukee Bucks","Philadelphia 76ers","Brooklyn Nets","Toronto Raptors","Cleveland Cavaliers","Oklahoma City Thunder",
+"Los Angeles Dodgers","New York Yankees","Boston Red Sox","Chicago Cubs","San Francisco Giants","Houston Astros","Atlanta Braves",
+"New York Rangers","Boston Bruins","Toronto Maple Leafs","Montreal Canadiens","Chicago Blackhawks","Edmonton Oilers","Colorado Avalanche",
+"Novak Djokovic","Carlos Alcaraz","Jannik Sinner","Daniil Medvedev","Alexander Zverev","Iga Swiatek","Aryna Sabalenka","Coco Gauff","Elena Rybakina","Naomi Osaka"
 ];
+let db={football:[],a_venir:[],basketball:[],tennis:[],volleyball:[],hockey:[],baseball:[]},currentSport="football",sourceMessage="Chargement…";
+const $=id=>document.getElementById(id);const today=new Date();today.setHours(0,0,0,0);
+const allPlayed=()=>SPORTS.flatMap(([s])=>(db[s]||[]).map(m=>({...m,sport:s,status:"played"})));
+const allFixtures=()=> (db.a_venir||[]).map(m=>({...m,sport:m.sport||"football",status:new Date((m.date||"")+"T00:00:00")>=today?"future":"expired"}));
 const allTeams=()=>[...new Set([...TEAM_CATALOG,...allPlayed().flatMap(m=>[m.equipe1,m.equipe2]),...allFixtures().flatMap(m=>[m.equipe1,m.equipe2])].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
-function dateFmt(d){if(!d)return "Date inconnue";let x=new Date(d+"T00:00:00");return isNaN(x)?"Date inconnue":x.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"})}
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function matchRows(matches){if(!matches.length)return '<div class="empty">Aucun match dans cette catégorie.</div>';return `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Rencontre</th><th>Score / statut</th><th>Sport</th></tr></thead><tbody>${matches.sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(m=>`<tr><td>${dateFmt(m.date)}</td><td><b>${safe(m.equipe1)}</b> <span class="muted">—</span> <b>${safe(m.equipe2)}</b></td><td>${m.status==="played"?`<span class="score">${m.score1} - ${m.score2}</span>`:m.status==="future"?'<span class="pill">Programmé</span>':'<span class="pill">Date échue — à vérifier</span>'}</td><td>${SPORTS.find(s=>s[0]===m.sport)?.[1]||m.sport}</td></tr>`).join("")}</tbody></table></div>`}
-function showPage(page){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));$(page).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page))}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function renderDashboard(){let played=allPlayed(),fixtures=allFixtures();$("mMatches").textContent=played.length;$("mTeams").textContent=allTeams().length;$("mUpcoming").textContent=fixtures.filter(x=>x.status==="future").length;$("mSports").textContent=SPORTS.length;$("recent").innerHTML=matchRows(played.slice(-8).map(m=>({...m,status:"played"})));}
-function renderSportTabs(){$("sportTabs").innerHTML=SPORTS.map(([k,n])=>`<button class="sportbtn ${currentSport===k?"active":""}" data-sport="${k}">${n} (${(db[k]||[]).length})</button>`).join("");document.querySelectorAll("[data-sport]").forEach(b=>b.onclick=()=>{currentSport=b.dataset.sport;renderSportTabs();renderMatches()})}
-function renderMatches(){let q=$("matchSearch").value.toLowerCase(),status=$("matchStatus").value;let rows=[...(db[currentSport]||[]).map(m=>({...m,sport:currentSport,status:"played"})),...(currentSport==="football"?allFixtures():[])];rows=rows.filter(m=>(!q||`${m.equipe1} ${m.equipe2}`.toLowerCase().includes(q))&&(status==="all"||(status==="played"&&m.status==="played")||(status==="future"&&m.status==="future")));$("matchTable").innerHTML=matchRows(rows)}
-function stats(team){let games=allPlayed().filter(m=>m.equipe1===team||m.equipe2===team);let w=0,d=0,l=0,gf=0,ga=0;games.forEach(m=>{let home=m.equipe1===team, f=Number(home?m.score1:m.score2),a=Number(home?m.score2:m.score1);gf+=f;ga+=a;if(f>a)w++;else if(f===a)d++;else l++});return {games:games.length,w,d,l,gf,ga,diff:gf-ga,avg:games.length?(gf/games.length).toFixed(2):"—"}}
-function profile(team){if(!team)return '<div class="empty">Choisis une équipe.</div>';let s=stats(team);if(!s.games)return `<h3>${safe(team)}</h3><div class="notice">Cette équipe figure dans le catalogue, mais aucun résultat la concernant n’est présent dans donnees.json. Ses statistiques seront disponibles lorsque des résultats fiables seront importés.</div>`;return `<h3>${safe(team)}</h3><div class="grid"><div class="card"><div class="label">Matchs</div><div class="metric">${s.games}</div></div><div class="card"><div class="label">Victoires</div><div class="metric">${s.w}</div></div><div class="card"><div class="label">Nuls</div><div class="metric">${s.d}</div></div><div class="card"><div class="label">Défaites</div><div class="metric">${s.l}</div></div></div><div class="statrow"><span>Buts marqués</span><b>${s.gf}</b></div><div class="statrow"><span>Buts encaissés</span><b>${s.ga}</b></div><div class="statrow"><span>Différence de buts</span><b>${s.diff>0?"+":""}${s.diff}</b></div><div class="statrow"><span>Moyenne de buts marqués / match</span><b>${s.avg}</b></div><p class="muted" style="font-size:11px">Calculé uniquement à partir des matchs présents dans le fichier.</p>`}
-function fillSelects(){let opts=allTeams().map(t=>`<option value="${safe(t)}">${safe(t)}</option>`).join("");["teamSelect","teamA","teamB"].forEach(id=>$(id).innerHTML=`<option value="">${id==="teamSelect"?"Choisir une équipe":id==="teamA"?"Équipe A":"Équipe B"}</option>`+opts);$("teamList").innerHTML=allTeams().map(t=>`<button class="teamtag" data-team="${safe(t)}">${safe(t)}</button>`).join("");document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{$("teamSelect").value=b.dataset.team;$("teamProfile").innerHTML=profile(b.dataset.team);showPage("teams")})}
-function recentGames(team){
- return allPlayed().filter(m=>m.equipe1===team||m.equipe2===team)
- .sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
-}
-function formHtml(team){
- const games=recentGames(team);
- if(!games.length)return '<p class="muted">Aucun match enregistré.</p>';
- return '<div class="statrow"><span>5 derniers matchs (du plus récent)</span><b>'+games.length+'</b></div>'+
- games.map(m=>{
-  const home=m.equipe1===team, gf=Number(home?m.score1:m.score2), ga=Number(home?m.score2:m.score1);
-  const result=gf>ga?'V':gf===ga?'N':'D';
-  const color=result==='V'?'var(--green)':result==='D'?'var(--red)':'var(--gold)';
-  return `<div class="statrow"><span>${dateFmt(m.date)} · ${safe(m.equipe1)} ${m.score1}-${m.score2} ${safe(m.equipe2)}</span><b style="color:${color}">${result}</b></div>`;
- }).join('');
-}
-function venueStats(team,homeOnly){
- const games=allPlayed().filter(m=>homeOnly?m.equipe1===team:m.equipe2===team);
- let w=0,d=0,l=0;
- games.forEach(m=>{
-  const gf=Number(homeOnly?m.score1:m.score2),ga=Number(homeOnly?m.score2:m.score1);
-  if(gf>ga)w++;else if(gf===ga)d++;else l++;
- });
- return {games:games.length,w,d,l};
-}
-function headToHead(a,b){
- return allPlayed().filter(m=>(m.equipe1===a&&m.equipe2===b)||(m.equipe1===b&&m.equipe2===a))
- .sort((x,y)=>(y.date||"").localeCompare(x.date||""));
-}
-function compareTeams(){
- let a=$("teamA").value,b=$("teamB").value;
- if(!a||!b||a===b){$("comparison").innerHTML='<div class="empty">Choisis deux équipes différentes.</div>';return}
- let x=stats(a),y=stats(b),ha=venueStats(a,true),aa=venueStats(a,false),hb=venueStats(b,true),ab=venueStats(b,false);
- let duels=headToHead(a,b),wa=0,wb=0,draw=0;
- duels.forEach(m=>{
-  let scoreA=m.equipe1===a?Number(m.score1):Number(m.score2);
-  let scoreB=m.equipe1===b?Number(m.score1):Number(m.score2);
-  if(scoreA>scoreB)wa++;else if(scoreA<scoreB)wb++;else draw++;
- });
- const venueHtml=(label,s)=>`<div class="statrow"><span>${label} · ${s.games} matchs</span><b>${s.w} V / ${s.d} N / ${s.l} D</b></div>`;
- const teamHtml=(name,s,home,away)=>`<div class="box"><h3>${safe(name)}</h3>${statHtml(s)}<h3 style="margin-top:18px">Domicile / extérieur</h3>${venueHtml("À domicile",home)}${venueHtml("À l'extérieur",away)}<h3 style="margin-top:18px">Derniers matchs</h3>${formHtml(name)}</div>`;
- const duelRows=duels.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Match</th><th>Score</th></tr></thead><tbody>${duels.map(m=>`<tr><td>${dateFmt(m.date)}</td><td>${safe(m.equipe1)} — ${safe(m.equipe2)}</td><td class="score">${m.score1} - ${m.score2}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Aucune confrontation directe dans les données importées.</div>';
- $("comparison").innerHTML=`<div class="two">${teamHtml(a,x,ha,aa)}${teamHtml(b,y,hb,ab)}</div>
- <div class="box" style="margin-top:14px"><h3>Confrontations directes</h3>
- <div class="grid"><div class="card"><div class="label">Matchs trouvés</div><div class="metric">${duels.length}</div></div><div class="card"><div class="label">Victoires ${safe(a)}</div><div class="metric">${wa}</div></div><div class="card"><div class="label">Nuls</div><div class="metric">${draw}</div></div><div class="card"><div class="label">Victoires ${safe(b)}</div><div class="metric">${wb}</div></div></div>${duelRows}</div>
- <p class="muted" style="font-size:11px;margin-top:12px">Analyse descriptive calculée uniquement avec les matchs présents dans donnees.json. Les données manquantes ne sont pas inventées et cette comparaison ne prédit pas le résultat d'un prochain match.</p>`;
-}
-function statHtml(s){return [["Matchs",s.games],["Victoires",s.w],["Nuls",s.d],["Défaites",s.l],["Buts marqués",s.gf],["Buts encaissés",s.ga],["Différence",s.diff]].map(([k,v])=>`<div class="statrow"><span>${k}</span><b>${v}</b></div>`).join("")}
-$("matchSearch").addEventListener("input",renderMatches);$("matchStatus").addEventListener("change",renderMatches);$("teamSearch").addEventListener("input",()=>{let q=$("teamSearch").value.toLowerCase();document.querySelectorAll("[data-team]").forEach(b=>b.classList.toggle("hidden",!b.textContent.toLowerCase().includes(q)))});
-$("teamSelect").addEventListener("change",()=>{$("teamProfile").innerHTML=profile($("teamSelect").value)});
-async function loadData(){try{let r=await fetch("./donnees.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let data=await r.json();SPORTS.forEach(([s])=>db[s]=Array.isArray(data[s])?data[s]:[]);db.a_venir=Array.isArray(data.a_venir)?data.a_venir:[];$("dataStatus").innerHTML=`<span>donnees.json</span><b style="color:var(--green)">Chargé avec succès</b>`}catch(e){$("dataStatus").innerHTML=`<span>donnees.json</span><b style="color:var(--gold)">Non chargé — ${safe(e.message)}</b>`;$("matchTable").innerHTML='<div class="notice">Impossible de charger donnees.json. Vérifie que le fichier existe à côté de index.html et que son contenu est un JSON valide.</div>'}renderDashboard();renderSportTabs();renderMatches();fillSelects()}
-loadData();
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateFmt(d){if(!d)return"Date inconnue";let x=new Date(d+"T00:00:00");return isNaN(x)?"Date inconnue":x.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"})}
+function comp(m){return m.competition||"Compétition non renseignée"}
+function showPage(p){document.querySelectorAll("main>section").forEach(x=>x.classList.add("hidden"));$(p).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));if(p==="standings")renderStandings()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function rows(ms){if(!ms.length)return'<div class="empty">Aucun match dans cette catégorie.</div>';return'<div class="tablewrap"><table><thead><tr><th>Date</th><th>Compétition</th><th>Rencontre</th><th>Score / statut</th><th>Sport</th></tr></thead><tbody>'+ms.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(m=>`<tr><td>${dateFmt(m.date)}</td><td>${safe(comp(m))}</td><td><b>${safe(m.equipe1)}</b> — <b>${safe(m.equipe2)}</b></td><td>${m.status==="played"?`<span class="score">${safe(m.score1)} - ${safe(m.score2)}</span>`:m.status==="future"?'<span class="pill">Programmé</span>':'<span class="pill">Date passée à vérifier</span>'}</td><td>${SPORTS.find(s=>s[0]===m.sport)?.[1]||m.sport}</td></tr>`).join("")+'</tbody></table></div>'}
+function stats(team,subset=allPlayed()){let ms=subset.filter(m=>m.equipe1===team||m.equipe2===team),w=0,d=0,l=0,gf=0,ga=0;ms.forEach(m=>{let h=m.equipe1===team,f=Number(h?m.score1:m.score2),a=Number(h?m.score2:m.score1);if(!Number.isFinite(f)||!Number.isFinite(a))return;gf+=f;ga+=a;if(f>a)w++;else if(f===a)d++;else l++});return{games:ms.length,w,d,l,gf,ga,diff:gf-ga,points:w*3+d,avg:ms.length?(gf/ms.length).toFixed(2):"—"}}
+function statHtml(s){return[["Matchs",s.games],["Victoires",s.w],["Nuls",s.d],["Défaites",s.l],["Points (barème 3/1/0)",s.points],["Buts / points marqués",s.gf],["Encaissés",s.ga],["Différence",s.diff],["Moyenne marquée / match",s.avg]].map(([k,v])=>`<div class="statrow"><span>${k}</span><b>${v}</b></div>`).join("")}
+function profile(t){if(!t)return'<div class="empty">Choisis une équipe.</div>';let s=stats(t);let games=allPlayed().filter(m=>m.equipe1===t||m.equipe2===t).sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);return`<h3>${safe(t)}</h3>${s.games?statHtml(s):'<div class="notice">Aucun résultat importé pour ce nom. Le répertoire ne fournit pas de statistiques à lui seul.</div>'}<h3 style="margin-top:18px">Cinq derniers résultats</h3>${games.length?games.map(m=>{let h=m.equipe1===t,f=Number(h?m.score1:m.score2),a=Number(h?m.score2:m.score1),r=f>a?"Victoire":f===a?"Nul":"Défaite";return`<div class="statrow"><span>${dateFmt(m.date)} · ${safe(m.equipe1)} ${safe(m.score1)}-${safe(m.score2)} ${safe(m.equipe2)}</span><b>${r}</b></div>`}).join(""):'<p class="muted">Aucun match historique disponible.</p>'}`}
+function renderTeams(){let names=allTeams();$("teamList").innerHTML=names.map(t=>`<button class="teamtag" data-team="${safe(t)}">${safe(t)}</button>`).join("");$("teamSelect").innerHTML='<option value="">Choisir une équipe</option>'+names.map(t=>`<option value="${safe(t)}">${safe(t)}</option>`).join("");["teamA","teamB"].forEach((id,i)=>$(id).innerHTML=`<option value="">Équipe ${i?"B":"A"}</option>`+names.map(t=>`<option value="${safe(t)}">${safe(t)}</option>`).join(""));document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{$("teamSelect").value=b.textContent;$("teamProfile").innerHTML=profile(b.textContent)});}
+function renderDashboard(){$("mMatches").textContent=allPlayed().length;$("mTeams").textContent=allTeams().length;$("mUpcoming").textContent=allFixtures().filter(m=>m.status==="future").length;$("mSports").textContent=6;$("recent").innerHTML=rows(allPlayed().slice(-8))}
+function renderSportTabs(){$("sportTabs").innerHTML=SPORTS.map(([k,n])=>`<button class="${currentSport===k?"active":""}" data-sport="${k}">${n} (${(db[k]||[]).length})</button>`).join("");document.querySelectorAll("[data-sport]").forEach(b=>b.onclick=()=>{currentSport=b.dataset.sport;renderSportTabs();renderMatches()})}
+function renderMatches(){let q=$("matchSearch").value.toLowerCase(),st=$("matchStatus").value,c=$("competitionFilter").value.toLowerCase();let list=[...(db[currentSport]||[]).map(m=>({...m,sport:currentSport,status:"played"})),...(currentSport==="football"?allFixtures():[])];list=list.filter(m=>(!q||`${m.equipe1} ${m.equipe2}`.toLowerCase().includes(q))&&(!c||comp(m).toLowerCase().includes(c))&&(st==="all"||(st==="played"&&m.status==="played")||(st==="future"&&m.status==="future")||(st==="expired"&&m.status==="expired")));$("matchTable").innerHTML=rows(list)}
+function compare(){let a=$("teamA").value,b=$("teamB").value;if(!a||!b||a===b){$("comparison").innerHTML='<div class="empty">Choisis deux noms différents.</div>';return}let x=stats(a),y=stats(b),duels=allPlayed().filter(m=>(m.equipe1===a&&m.equipe2===b)||(m.equipe1===b&&m.equipe2===a));let wa=0,wb=0,d=0;duels.forEach(m=>{let sa=Number(m.equipe1===a?m.score1:m.score2),sb=Number(m.equipe1===b?m.score1:m.score2);if(sa>sb)wa++;else if(sa<sb)wb++;else d++});$("comparison").innerHTML=`<div class="two"><div class="box"><h3>${safe(a)}</h3>${x.games?statHtml(x):'<p class="muted">Pas de résultats importés.</p>'}</div><div class="box"><h3>${safe(b)}</h3>${y.games?statHtml(y):'<p class="muted">Pas de résultats importés.</p>'}</div></div><div class="box" style="margin-top:13px"><h3>Confrontations directes trouvées : ${duels.length}</h3><div class="grid"><div class="card"><div class="label">Victoires ${safe(a)}</div><div class="metric">${wa}</div></div><div class="card"><div class="label">Nuls</div><div class="metric">${d}</div></div><div class="card"><div class="label">Victoires ${safe(b)}</div><div class="metric">${wb}</div></div><div class="card"><div class="label">Matchs</div><div class="metric">${duels.length}</div></div></div>${rows(duels.map(m=>({...m,status:"played"})))}</div>`}
+function renderStandings(){let sp=$("standSport").value||"football",q=$("standCompetition").value.toLowerCase(),ms=allPlayed().filter(m=>m.sport===sp&&(!q||comp(m).toLowerCase().includes(q)));if(!ms.length){$("standingsTable").innerHTML='<div class="empty">Aucun résultat importé pour ce sport ou cette compétition.</div>';return}let teams=[...new Set(ms.flatMap(m=>[m.equipe1,m.equipe2]))],data=teams.map(t=>({team:t,...stats(t,ms)})).sort((a,b)=>b.points-a.points||b.diff-a.diff||b.gf-a.gf||a.team.localeCompare(b.team));$("standingsTable").innerHTML='<div class="tablewrap"><table><thead><tr><th>Rang</th><th>Équipe</th><th>MJ</th><th>V</th><th>N</th><th>D</th><th>BP</th><th>BC</th><th>Diff.</th><th>Pts</th></tr></thead><tbody>'+data.map((s,i)=>`<tr><td>${i+1}</td><td><b>${safe(s.team)}</b></td><td>${s.games}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}</td><td>${s.ga}</td><td>${s.diff>0?"+":""}${s.diff}</td><td><b>${s.points}</b></td></tr>`).join("")+'</tbody></table></div><p class="muted small">Classement calculé sur les ${ms.length} résultats importés visibles. Les matchs sans compétition renseignée sont regroupés ensemble.</p>'}
+function updateDataStatus(msg,ok=true){sourceMessage=msg;$("dataStatus").innerHTML=`<span>Source des données</span><b style="color:${ok?"var(--green)":"var(--gold)"}">${safe(msg)}</b>`;$("sportCounts").innerHTML=SPORTS.map(([s,n])=>`<span class="teamtag">${n} : ${(db[s]||[]).length} match(s)</span>`).join("")}
+function acceptData(data,label){if(!data||typeof data!=="object")throw Error("Le fichier doit contenir un objet JSON.");SPORTS.forEach(([s])=>db[s]=Array.isArray(data[s])?data[s]:[]);db.a_venir=Array.isArray(data.a_venir)?data.a_venir:[];updateDataStatus(`${label} chargé · ${allPlayed().length} résultats`,true);refreshAll()}
+async function loadData(){try{let r=await fetch("./donnees.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let data=await r.json();acceptData(data,"donnees.json")}catch(e){updateDataStatus("Chargement automatique impossible : "+e.message,false);refreshAll()}}
+function refreshAll(){renderDashboard();renderSportTabs();renderMatches();renderTeams();if($("standSport")){$("standSport").innerHTML=SPORTS.map(([s,n])=>`<option value="${s}">${n}</option>`).join("");}renderStandings()}
+$("matchSearch").oninput=renderMatches;$("matchStatus").onchange=renderMatches;$("competitionFilter").oninput=renderMatches;$("teamSearch").oninput=()=>{let q=$("teamSearch").value.toLowerCase();document.querySelectorAll("[data-team]").forEach(b=>b.classList.toggle("hidden",!b.textContent.toLowerCase().includes(q)))};$("teamSelect").onchange=()=>{$("teamProfile").innerHTML=profile($("teamSelect").value)};$("compareBtn").onclick=compare;$("standSport").onchange=renderStandings;$("standCompetition").oninput=renderStandings;
+$("importBtn").onclick=async()=>{let f=$("jsonFile").files[0];if(!f){updateDataStatus("Choisis d'abord un fichier JSON.",false);return}try{acceptData(JSON.parse(await f.text()),f.name)}catch(e){updateDataStatus("Erreur JSON : "+e.message,false)}};
+$("reloadBtn").onclick=loadData;
+refreshAll();loadData();
 </script>
-</body>
-</html>
+</body></html>
