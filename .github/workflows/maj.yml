@@ -12,8 +12,6 @@ permissions:
 jobs:
   site:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
     steps:
       - uses: actions/checkout@v4
       - name: Recuperer les resultats
@@ -26,4 +24,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+  publier:
+    needs: site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
       - uses: actions/deploy-pages@v4
