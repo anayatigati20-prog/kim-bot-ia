@@ -285,4 +285,24 @@ refresh();loadLocalFile();
   };
 })();
 </script>
+<script>
+(function () {
+  // N'afficher que les équipes qui ont des résultats
+  const rendre = renderTeams;
+  renderTeams = function () {
+    rendre();
+    if (!played().length) return;
+    ["teamA", "teamB", "teamSelect"].forEach(id => [...$(id).options].forEach(o => { if (o.value && !stats(o.value).games) o.remove(); }));
+    document.querySelectorAll("[data-team]").forEach(b => { if (!stats(b.textContent).games) b.remove(); });
+  };
+
+  // Avertir si les deux équipes ne jouent pas dans le même championnat
+  $("compareBtn").addEventListener("click", () => {
+    const ligues = t => played().filter(m => m.equipe1 === t || m.equipe2 === t).map(m => competition(m));
+    const a = ligues($("teamA").value), b = ligues($("teamB").value);
+    if (a.length && b.length && !a.some(c => b.includes(c)))
+      $("comparison").insertAdjacentHTML("afterbegin", '<div class="notice">Championnats différents : estimation très peu fiable.</div>');
+  });
+})();
+</script>
 </body></html>
