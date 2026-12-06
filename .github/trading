@@ -1,0 +1,158 @@
+import itertools
+import json
+import os
+import random
+import time
+import urllib.request
+
+USE_TEST = False  # True = données fictives pour vérifier le programme
+
+SYMBOLES = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT"]
+CAPITAL, FRAIS, FILTRE, FENETRE, ATR_N = 100.0, 0.001, 200, 3, 14
+URLS = ["https://api.binance.com/api/v3/klines", "https://data-api.binance.vision/api/v3/klines"]
+try:
+    DOSSIER = os.path.dirname(os.path.abspath(__file__))
+except NameError:
+    DOSSIER = os.getcwd()
+
+
+def telecharger(symbole):
+    cache = os.path.join(DOSSIER, f"prix_{symbole}.json")
+    if os.path.exists(cache) and time.time() - os.path.getmtime(cache) < 86400:
+        return json.load(open(cache))
+    debut = int(time.mktime((2017, 8, 1, 0, 0, 0, 0, 0, 0))) * 1000
+    barres, erreur = [], None
+    while True:
+        data = None
+        for base in URLS:
+            try:
+                url = f"{base}?symbol={symbole}&interval=1d&limit=1000&startTime={debut}"
+                with urllib.request.urlopen(url, timeout=30) as r:
+                    data = json.loads(r.read().decode())
+                break
+            except Exception as e:
+                erreur = e
+        if data is None:
+            raise RuntimeError(f"Téléchargement impossible pour {symbole}: {erreur}")
+        if not data:
+            break
+        barres += [[k[0], float(k[1]), float(k[2]), float(k[3]), float(k[4])] for k in data]
+        debut = data[-1][0] + 86400000
+        if len(data) < 1000:
+            break
+    barres = barres[:-1]
+    json.dump(barres, open(cache, "w"))
+    return barres
+
+
+def donnees_test(graine):
+    rnd = random.Random(graine)
+    p, out, t, tend = 100.0, [], 1500000000000, 0.0
+    for i in range(1800):
+        if i % 120 == 0:
+            tend = rnd.uniform(-0.004, 0.006)
+        o = p
+        p *= 1 + tend + rnd.gauss(0, 0.03)
+        out.append([t + i * 86400000, o, max(o, p) * 1.01, min(o, p) * 0.99, p])
+    return out
+
+
+def ema(v, n):
+    k, r = 2 / (n + 1), [v[0]]
+    for x in v[1:]:
+        r.append(x * k + r[-1] * (1 - k))
+    return r
+
+
+def atr_serie(h, l, c, n):
+    tr = [h[0] - l[0]] + [max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1])) for i in range(1, len(c))]
+    return [sum(tr[max(0, i - n + 1): i + 1]) / len(tr[max(0, i - n + 1): i + 1]) for i in range(len(tr))]
+
+
+def backtest(bars, ind, rapide, lente, atr_mult, risque, trailing):
+    o, h, l, c = ind["o"], ind["h"], ind["l"], ind["c"]
+    n = len(c)
+    er, el, ef, at = ind["ema"][rapide], ind["ema"][lente], ind["ema"][FILTRE], ind["atr"]
+
+    def signal(j):
+        if not (er[j] > el[j] and c[j] > ef[j]):
+            return False
+        return any(er[j - k - 1] <= el[j - k - 1] and er[j - k] > el[j - k] for k in range(FENETRE))
+
+    equity, pos, pend_entry, pend_exit = CAPITAL, None, None, False
+    trades, pic, max_dd = [], CAPITAL, 0.0
+
+    def fermer(j, prix):
+        nonlocal equity, pos
+        pnl = pos["qty"] * (prix - pos["entry"]) - FRAIS * pos["qty"] * (pos["entry"] + prix)
+        equity += pnl
+        trades.append((j, pnl))
+        pos = None
+
+    for j in range(FILTRE, n):
+        if pend_exit and pos:
+            fermer(j, o[j]); pend_exit = False
+        if pend_entry is not None and not pos:
+            entree = o[j]
+            stop = entree - atr_mult * pend_entry
+            if stop > 0 and entree > stop:
+                qty = min(equity * risque / (entree - stop), equity / (entree * (1 + FRAIS)))
+                pos = dict(entry=entree, stop=stop, qty=qty)
+            pend_entry = None
+        if pos and l[j] <= pos["stop"]:
+            fermer(j, min(pos["stop"], o[j]))
+        if pos:
+            if trailing:
+                pos["stop"] = max(pos["stop"], c[j] - atr_mult * at[j])
+            elif er[j] < el[j]:
+                pend_exit = True
+        elif signal(j):
+            pend_entry = at[j]
+        val = equity + (pos["qty"] * (c[j] - pos["entry"]) if pos else 0)
+        pic = max(pic, val)
+        max_dd = max(max_dd, (pic - val) / pic)
+    if pos:
+        fermer(n - 1, c[-1])
+    milieu = FILTRE + (n - FILTRE) // 2
+    return dict(ret=100 * (equity / CAPITAL - 1), dd=100 * max_dd,
+                h1=100 * sum(p for j, p in trades if j < milieu) / CAPITAL,
+                h2=100 * sum(p for j, p in trades if j >= milieu) / CAPITAL, nb=len(trades))
+
+
+donnees = {}
+for k, s in enumerate(SYMBOLES):
+    try:
+        bars = donnees_test(k) if USE_TEST else telecharger(s)
+    except Exception as e:
+        print(f"{s}: ignoré ({e})"); continue
+    if len(bars) < FILTRE + 100:
+        continue
+    c = [b[4] for b in bars]
+    h = [b[2] for b in bars]
+    l = [b[3] for b in bars]
+    donnees[s] = (bars, dict(o=[b[1] for b in bars], h=h, l=l, c=c,
+                             ema={n: ema(c, n) for n in (10, 20, 30, 50, 100, FILTRE)},
+                             atr=atr_serie(h, l, c, ATR_N)))
+print(f"{len(donnees)} crypto chargées\n")
+
+GRILLE = list(itertools.product([(10, 30), (20, 50), (50, 100)], [2.0, 3.0, 4.0], [0.01, 0.02], [True, False]))
+lignes = []
+for (rap, len_), am, ri, tr in GRILLE:
+    rs = [backtest(b, ind, rap, len_, am, ri, tr) for b, ind in donnees.values()]
+    m = lambda key: sum(x[key] for x in rs) / len(rs)
+    lignes.append(dict(nom=f"EMA{rap}/{len_} stop{am:.0f}xATR risque{ri*100:.0f}% {'suiveur' if tr else 'croisement'}",
+                       ret=m("ret"), h1=m("h1"), h2=m("h2"), dd=m("dd"),
+                       ok=sum(1 for x in rs if x["h2"] > 0), n=len(rs), nb=m("nb"),
+                       base=(rap, len_, am, ri, tr) == (20, 50, 2.0, 0.01, False)))
+
+lignes.sort(key=lambda x: x["h2"], reverse=True)
+print("Classés par résultat de la 2e MOITIÉ (période la plus récente, moyenne des crypto)\n")
+print(f"{'réglage':<46}{'total':>7}{'1re m.':>8}{'2e m.':>8}{'chute':>7}{'2e>0':>6}{'trades':>8}")
+for x in lignes[:10]:
+    print(f"{x['nom']:<46}{x['ret']:>6.0f}%{x['h1']:>7.0f}%{x['h2']:>7.0f}%{x['dd']:>6.0f}%{x['ok']:>4}/{x['n']}{x['nb']:>8.0f}")
+print("\nRéglage d'origine (BASE) pour comparer :")
+for x in lignes:
+    if x["base"]:
+        print(f"{x['nom']:<46}{x['ret']:>6.0f}%{x['h1']:>7.0f}%{x['h2']:>7.0f}%{x['dd']:>6.0f}%{x['ok']:>4}/{x['n']}{x['nb']:>8.0f}")
+print("\nUn bon réglage doit être positif dans les DEUX moitiés, sur la plupart des crypto, sans grosse chute.")
+print("Un risque de 2 % double les gains ET les pertes. Le passé ne garantit pas le futur.")
